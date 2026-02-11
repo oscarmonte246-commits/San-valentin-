@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quieres ser mi San Valentín? ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  text-align: center;
+}
+
+.container {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  max-width: 90%;
+  width: 420px;
+  position: relative;
+  z-index: 10;
+}
+
+h1 {
+  color: #e74c3c;
+  font-size: 2rem;
+}
+
+.heart {
+  font-size: 3.5rem;
+  animation: beat 1.2s infinite;
+}
+
+@keyframes beat {
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+}
+
+.buttons {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+button {
+  font-size: 1.2rem;
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background: #e74c3c;
+  color: white;
+}
+
+#yesBtn:hover {
+  transform: scale(1.15);
+}
+
+#noBtn {
+  background: #7f8c8d;
+  color: white;
+}
+
+.message {
+  font-size: 1.6rem;
+  margin-top: 1.5rem;
+  color: #e74c3c;
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+.countdown {
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: #555;
+}
+
+.floating-heart {
+  position: fixed;
+  color: rgba(255,0,0,0.15);
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="heart">❤️</div>
+  <h1 id="title">¿Quieres ser mi San Valentín?</h1>
+
+  <div class="buttons">
+    <button id="noBtn">No 😔</button>
+    <button id="yesBtn">Sí ❤️</button>
+  </div>
+
+  <div class="message" id="finalMessage"></div>
+  <div class="countdown" id="countdown"></div>
+</div>
+
+<!-- 🎵 Tu canción -->
+<audio id="music" loop>
+  <source src="amor.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const nombre = "Princesa"; // Cambia aquí el nombre
+
+document.getElementById("title").innerText = 
+  `¿Quieres ser mi San Valentín, ${nombre}? ❤️`;
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const finalMessage = document.getElementById("finalMessage");
+const music = document.getElementById("music");
+
+// Frases originales del botón NO
+const noPhrases = [
+  "No 😔",
+  "¿Por qué no? 😞",
+  "Di que sí, anda... 🥺",
+  "Piénsalo bien... ¿segura/o?",
+  "Ay no seas así 😭",
+  "Dale, picale al SÍ nomás 😉",
+  "Te juro que no te arrepentirás 💘",
+  "Uno... dos... ¿y tres? 😏",
+  "Ya casi te convenzo, admítelo",
+  "Última oportunidad... ¿sí o sí? 😈",
+  "Bueno ya, di que sí o me pongo a llorar 😢"
+];
+
+let noClickCount = 0;
+
+// Reproducir música al primer clic
+document.body.addEventListener("click", () => {
+  music.play().catch(()=>{});
+}, { once: true });
+
+// Botón NO estilo original
+noBtn.addEventListener("click", () => {
+  noClickCount++;
+
+  if (noClickCount < noPhrases.length) {
+    noBtn.textContent = noPhrases[noClickCount];
+  } else {
+    noBtn.textContent = "Ya para... vas a decir sí 😏";
+  }
+
+  noBtn.style.transform = `scale(${1 + noClickCount * 0.05})`;
+});
+
+// Botón SÍ
+yesBtn.addEventListener("click", () => {
+  yesBtn.innerText = "SIIII 💖";
+  yesBtn.style.transform = "scale(1.4)";
+  finalMessage.innerText = 
+    `Sabía que no te ibas a resistir, ${nombre} 😘💘`;
+  finalMessage.style.opacity = "1";
+  noBtn.style.display = "none";
+  createHeartsExplosion();
+});
+
+// Explosión de corazones
+function createHeartsExplosion(){
+  for(let i=0;i<40;i++){
+    const heart=document.createElement("div");
+    heart.innerText="❤️";
+    heart.style.position="fixed";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.top=Math.random()*100+"vh";
+    heart.style.fontSize=(Math.random()*25+20)+"px";
+    heart.style.animation="floatUp 3s linear forwards";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),3000);
+  }
+}
+
+// Cuenta regresiva
+function updateCountdown(){
+  const now=new Date();
+  const year=now.getMonth()>1? now.getFullYear()+1:now.getFullYear();
+  const valentines=new Date(year,1,14);
+  const diff=valentines-now;
+  const days=Math.floor(diff/(1000*60*60*24));
+  document.getElementById("countdown").innerText=
+    `Faltan ${days} días para San Valentín 💌`;
+}
+updateCountdown();
+setInterval(updateCountdown,86400000);
+</script>
+
+</body>
+</html>
